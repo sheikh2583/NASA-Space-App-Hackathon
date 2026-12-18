@@ -13,7 +13,7 @@ FireSense combines NASA FIRMS **MODIS** and **VIIRS** fire detections into one c
 You need Git, 64-bit **Python 3.11**, and **Node 22.12+** for the UI. Training also needs an **NVIDIA GPU** on Windows or Linux. Full prerequisites: [setup](docs/guides/setup.md).
 
 ```bash
-git clone https://github.com/sheikh2583/NASA-Space-App.git firesense
+git clone https://github.com/sheikh2583/NASA-Space-App-Hackathon.git firesense
 cd firesense
 ```
 
