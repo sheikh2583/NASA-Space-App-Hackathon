@@ -2,11 +2,11 @@
 
 FireSense combines NASA FIRMS **MODIS** and **VIIRS** fire detections into one consistent weekly fire-activity record for **Bangladesh** and **Punjab–Haryana–Delhi**. Earlier MODIS-era activity is expressed in Suomi NPP VIIRS terms, with uncertainty bands, unusual-period flags, weather associations and an outlook. The English web app runs on React + Vite with a FastAPI backend.
 
-- The release record end is data_through in deployment/runtime.json; the UI reads the actual served end from runtime metadata. Values before 2012 are modeled, weather links are associations (not causes), and historical forecast-skill scores need corrected validation.
-- Current numbers, with their sources: [training results](docs/results/training-results.md).
-- Hosting: one Render service for the UI and API ([deployment](docs/guides/deployment.md)). [Open FireSense](https://nasa-space-app-e6vz.onrender.com).
+**[Open FireSense](https://nasa-space-app-e6vz.onrender.com)**
 
-> **Coding agents:** read [AGENTS.md](AGENTS.md) first. Training, model fits, CUDA probes and training setup are **human-only**.
+![FireSense map and burning calendar](docs/images/firesense.jpg)
+
+*Map data © OpenStreetMap contributors.*
 
 ## Quickstart
 
@@ -29,6 +29,12 @@ cd firesense
 On Windows, run a script as `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup.ps1 -UiOnly` (and so on); this works even when script execution is blocked. Training needs the [input data](docs/guides/data.md) first. `train` installs what's missing, builds the weather cache, checks readiness, then runs the quick and full runs, QA and the summary, with logs in `results/logs/`. Details: [training](docs/guides/training.md).
 
 The app opens at <http://127.0.0.1:5173>, and the API docs are at <http://127.0.0.1:8000/docs>.
+
+## Reading the results
+
+- Values before 2012 are modelled in VIIRS terms, and weather links are associations.
+- The record's end date comes from the data release being served, and the app shows it.
+- [Training results](docs/results/training-results.md) holds the current numbers with their sources, including the status of the forecast-skill validation.
 
 ## Project layout
 
@@ -69,6 +75,10 @@ All workflows go through `scripts/workflow.py` (use `.venv\Scripts\python` on Wi
 ## Documentation
 
 Everything is indexed in **[docs/README.md](docs/README.md)**. Most-used pages: [setup](docs/guides/setup.md) · [data](docs/guides/data.md) · [training](docs/guides/training.md) · [teammate training](docs/guides/teammate-training.md) · [deployment](docs/guides/deployment.md) · [debugging](docs/guides/debugging.md) · [contributing](CONTRIBUTING.md).
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Coding agents should start with [AGENTS.md](AGENTS.md).
 
 ## Credits
 
